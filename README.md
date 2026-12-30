@@ -17,6 +17,13 @@ This archive contains the reproducible Proof-of-Concept (PoC) simulation and raw
 - `README.md` — Setup, assumptions, and reproducibility instructions
 - `LICENSE` — MIT open-source license
 
+## Assumptions
+- **Synthetic Data:** Input signals are generated using a fixed random seed (`np.random.seed(42)`) at 1 Hz over 300 seconds rather than live hardware telemetry.
+- **Pelvic-Tilt Threshold:** Neutral sitting is modeled around `4.0°–5.0°`, with sustained slouching exceeding `12.0°` for at least `120` continuous seconds before triggering an alert.
+- **Complementary Filter Weight:** Simulated smoothing uses `alpha = 0.85` to attenuate high-frequency jitter.
+- **Calendar Integration:** Focus blocks are represented as a binary flag (`calendar_focus_block = 1` between `150 s` and `194 s`) simulating an active calendar busy status.
+- **Anti-Gaming Criterion:** Isolated arm acceleration spikes (`> 0.45 g`) without concurrent core pelvic tilt (`<= 12.0°`) are flagged and rejected.
+
 ## How to Run
 ```bash
 pip install numpy pandas
